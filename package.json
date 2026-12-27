@@ -3,17 +3,41 @@
   "version": "1.0.0",
   "description": "Zero-dependency TypeScript financial & tax calculators for 2026 across Italy, Switzerland, Germany, Austria, and Spain (VAT/IVA/MWST/USt, Codice Fiscale validator, Minijob 2026, NoVA 2026).",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
-    ".": "./src/index.ts",
-    "./italy": "./src/italy.ts",
-    "./switzerland": "./src/switzerland.ts",
-    "./germany": "./src/germany.ts",
-    "./austria": "./src/austria.ts",
-    "./spain": "./src/spain.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./italy": {
+      "types": "./dist/italy.d.ts",
+      "import": "./dist/italy.js"
+    },
+    "./switzerland": {
+      "types": "./dist/switzerland.d.ts",
+      "import": "./dist/switzerland.js"
+    },
+    "./germany": {
+      "types": "./dist/germany.d.ts",
+      "import": "./dist/germany.js"
+    },
+    "./austria": {
+      "types": "./dist/austria.d.ts",
+      "import": "./dist/austria.js"
+    },
+    "./spain": {
+      "types": "./dist/spain.d.ts",
+      "import": "./dist/spain.js"
+    }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.json",
     "test": "vitest run"
   },
   "keywords": [
@@ -39,6 +63,9 @@
   "homepage": "https://calcolaitalia.it",
   "repository": {
     "type": "git",
-    "url": "https://github.com/okaz-it/eu-finance-calculators.git"
+    "url": "git+https://github.com/okaz-it/eu-finance-calculators.git"
+  },
+  "bugs": {
+    "url": "https://github.com/okaz-it/eu-finance-calculators/issues"
   }
 }
